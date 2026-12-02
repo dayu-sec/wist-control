@@ -3,6 +3,22 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.25.0] - 2026-12-02
+
+### 变更（网关实例生命周期状态）
+
+- `GatewayInstanceLifecycleState` **移除 `Failed`**：该值自始至终没有任何写入方，留在契约里
+  只会让消费方为一个永不出现的状态写分支（见 `wist-center` 的
+  `docs/design/gateway-instance-states.md` G1）。
+- `Running` **改名 `Linked`**：它的真实语义是「已接入并在上报」（首次状态上报时置位、永不
+  回退），旧名容易被读成「正在运行」。线上名随之变为 `Linked`。
+
+### 兼容
+
+- 中心读取旧库值 `Running` 时按 `Linked` 处理，下一次状态上报即改写；旧值 `Failed` 归一到
+  `Provisioned`。
+- 消费方若按字符串分支，需要同时接受 `Running`（≤0.24）与 `Linked`（≥0.25）。
+
 ## [0.24.0] - 2026-11-15
 
 ### 新增（网关绑定的 wparse 实例段）

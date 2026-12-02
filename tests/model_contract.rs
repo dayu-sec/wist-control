@@ -293,7 +293,7 @@ fn gateway_domain_types_round_trip() {
     let instance = json!({
         "gateway_id": "gw-1",
         "instance_id": "inst-1",
-        "lifecycle_state": "Running",
+        "lifecycle_state": "Linked",
         "created_at": TS,
         "initialized_at": TS,
     });
@@ -1485,8 +1485,8 @@ fn enum_wire_names_are_exact() {
             "RenewalRequired",
         ),
         (
-            serde_json::to_value(GatewayInstanceLifecycleState::Failed).unwrap(),
-            "Failed",
+            serde_json::to_value(GatewayInstanceLifecycleState::Linked).unwrap(),
+            "Linked",
         ),
     ];
     for (encoded, expected) in cases {

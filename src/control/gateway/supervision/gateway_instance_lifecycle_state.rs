@@ -10,6 +10,5 @@
 pub enum GatewayInstanceLifecycleState {
     Provisioned,
     Initializing,
-    Running,
-    Failed,
+    Linked,
 }

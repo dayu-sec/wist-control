@@ -149,8 +149,7 @@ fn enums_serialize_and_round_trip() {
     assert_enum(&[
         (GatewayInstanceLifecycleState::Provisioned, "Provisioned"),
         (GatewayInstanceLifecycleState::Initializing, "Initializing"),
-        (GatewayInstanceLifecycleState::Running, "Running"),
-        (GatewayInstanceLifecycleState::Failed, "Failed"),
+        (GatewayInstanceLifecycleState::Linked, "Linked"),
     ]);
 }
 
