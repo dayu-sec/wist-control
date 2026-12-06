@@ -3,6 +3,18 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.25.1] - 2026-12-06
+
+### 新增
+
+- 新增计划动作常量 `ACTION_PUSH_APPROVER_PACKAGE = "push-approver-package"`：
+  中心把 `wist-approve` 的三平台包交给网关的「审批终端安装包」管理，
+  由审批人从网关下载；与 `push-agent-package` 同构。
+
+### 兼容
+
+- 纯加式改动；消费方使用 `wist-control = "0.25"` 即可自动取到新版。
+
 ## [0.25.0] - 2026-12-02
 
 ### 变更（网关实例生命周期状态）

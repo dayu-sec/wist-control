@@ -35,3 +35,8 @@ pub const ACTION_PUSH_AGENT_PACKAGE: &str = "push-agent-package";
 /// 是否立刻切生效指针（缺省 false —— 录入 ≠ 生效）。见设计
 /// `edge/knowledge-package-push-to-gateways.md`。
 pub const ACTION_PUSH_KNOWLEDGE_PACKAGE: &str = "push-knowledge-package";
+/// 审批终端包下发：中心把 `wist-approve` 的三个平台包交给网关的「审批终端安装包」管理。
+///
+/// 与 Agent 包下发同构：网关只托管、不决定安装；审批人从网关取件。见设计
+/// `edge/approver-package-push-to-gateways.md`。
+pub const ACTION_PUSH_APPROVER_PACKAGE: &str = "push-approver-package";
