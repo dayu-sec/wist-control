@@ -3,6 +3,19 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.26.0] - 2026-12-16
+
+### 新增
+
+- 新增调查运行态与配额契约：`AgentInvestigationRuntime`（在飞调查、等待队列容量/排队数、配额快照）
+  与 `AgentInvestigationQuota`（每小时上限、剩余次数、最早重置时间）。
+- `AgentRuntimeStatus` 增加可选字段 `investigation_runtime`：中心与开放面可以事前看到每台 Agent
+  当前在飞哪条调查、队列还剩多少容量、配额还剩几次；旧生产者不报时保持为空。
+
+### 兼容
+
+- 纯加式改动；消费方使用 `wist-control = "0.26"` 即可自动取到新版。
+
 ## [0.25.1] - 2026-12-06
 
 ### 新增

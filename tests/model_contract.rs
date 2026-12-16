@@ -1661,3 +1661,43 @@ fn agent_investigation_tasks_round_trip_and_default_to_empty() {
     }));
     assert_eq!(tolerant["investigations"][0]["command_id"], json!("cmd_x"));
 }
+
+/// 调查运行态（在飞 + 容量 + 配额）随 `AgentRuntimeStatus` 往返；缺字段 = `None`。
+#[test]
+fn agent_investigation_runtime_round_trips_and_defaults_to_none() {
+    let without = rt::<AgentRuntimeStatus>(json!({
+        "version": "v",
+        "health": "h",
+        "instance_id": "i",
+        "agent_id": "a",
+        "status": "s",
+        "last_seen_at": TS,
+    }));
+    assert!(without["investigation_runtime"].is_null());
+
+    let encoded = rt::<AgentRuntimeStatus>(json!({
+        "version": "v",
+        "health": "h",
+        "instance_id": "i",
+        "agent_id": "a",
+        "status": "s",
+        "last_seen_at": TS,
+        "investigation_runtime": {
+            "in_flight": {
+                "command_id": "cmd-1759",
+                "topic": "disk",
+                "requested_at": TS,
+                "claimed_at": TS,
+            },
+            "queue_depth": 3,
+            "queued": 2,
+            "quota": { "limit": 12, "remaining": 5, "reset_at": TS },
+        },
+    }));
+    let runtime = &encoded["investigation_runtime"];
+    assert_eq!(runtime["queue_depth"], json!(3));
+    assert_eq!(runtime["queued"], json!(2));
+    assert_eq!(runtime["in_flight"]["command_id"], json!("cmd-1759"));
+    assert_eq!(runtime["quota"]["limit"], json!(12));
+    assert_eq!(runtime["quota"]["remaining"], json!(5));
+}

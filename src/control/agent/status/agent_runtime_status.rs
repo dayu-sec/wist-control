@@ -36,4 +36,9 @@ pub struct AgentRuntimeStatus {
         deserialize_with = "super::agent_investigation_task::deserialize_vec_or_null"
     )]
     pub investigations: Vec<super::AgentInvestigationTask>,
+    /// 调查运行态：在飞命令 + 等待容量/当前排队数 + 配额快照（网关派生）。
+    ///
+    /// 旧版生产者不报 = `None`（不是「没有在飞调查」）。加性字段：老消费者忽略即可。
+    #[serde(default)]
+    pub investigation_runtime: Option<super::AgentInvestigationRuntime>,
 }
