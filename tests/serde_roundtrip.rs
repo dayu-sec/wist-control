@@ -10,11 +10,11 @@ use serde::de::DeserializeOwned;
 use serde_json::json;
 
 use wist_control::{
-    AgentControlCommandsReturned, AgentCredentialVerificationStatus, AgentDownstreamMessageType,
-    AgentEnrollmentAccepted, AgentEnrollmentAuthProfile, AgentEnrollmentRejected,
-    AgentEnrollmentResultStatus, AgentEnrollmentTokenAccepted, AgentEnrollmentTokenRejected,
-    AgentEnrollmentTokenStatus, AgentEnrollmentTokenValidationStatus, AgentIdentityStatus,
-    AgentInitialConfig, AgentInstance, AgentPolicyBinding, AgentRuntimeStatus,
+    AgentControlCommandsReturned, AgentCredentialVerificationStatus, AgentDataManifest,
+    AgentDownstreamMessageType, AgentEnrollmentAccepted, AgentEnrollmentAuthProfile,
+    AgentEnrollmentRejected, AgentEnrollmentResultStatus, AgentEnrollmentTokenAccepted,
+    AgentEnrollmentTokenRejected, AgentEnrollmentTokenStatus, AgentEnrollmentTokenValidationStatus,
+    AgentIdentityStatus, AgentInitialConfig, AgentInstance, AgentPolicyBinding, AgentRuntimeStatus,
     AgentUpstreamMessageType, ControlCommandsReturned, ControlLongPollTimedOut,
     ControlMessageAccepted, ControlMessageRejected, GatewayCustomerBinding, GatewayIdentityStatus,
     GatewayInstanceLifecycleState, GatewayRuntimeStatus, GatewayStatusAccepted,
@@ -263,6 +263,30 @@ fn agent_registry_and_status_structs_round_trip() {
         "instance_id": "inst-1",
         "version": "v1",
         "boot_id": "boot-1",
+    }));
+
+    assert_round_trip::<AgentDataManifest>(json!({
+        "collected_at": TS,
+        "collection": [{
+            "family": "DatabaseMetrics",
+            "work_id": "work-1",
+            "status": "active",
+            "plan_version": 2,
+            "acknowledged_version": 2,
+            "collection_status": "ok",
+            "collection_detail": null,
+            "collection_prerequisites": "ready",
+            "collection_result": "success",
+            "collection_reasons": [],
+            "collection_targets": [{
+                "target_ref": "mysql:127.0.0.1:3306",
+                "resource_ref": "mysql-3306",
+                "status": "succeeded",
+                "last_error": null,
+            }],
+            "inputs": [{"kind": "MysqlInstance", "target": "auto"}],
+        }],
+        "investigations": [],
     }));
 
     assert_round_trip::<AgentControlCommandsReturned>(json!({

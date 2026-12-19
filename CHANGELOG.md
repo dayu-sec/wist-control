@@ -3,6 +3,23 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.27.0] - 2026-12-19
+
+### 新增
+
+- **采集数据清单逐目标结果**：`AgentCollectionEntry.collection_targets` 与
+  `AgentCollectionTarget`（`target_ref` / `resource_ref` / `status` / `last_error`）；
+  旧报文不带该字段时解码为 `null`。
+- **采集状态闭集与校验**：`entry_status` / `legacy_collection_status` /
+  `collection_prerequisites` / `collection_result` / `target_status` 常量，
+  以及 `AgentCollectionEntry::validate()` / `AgentCollectionTarget::validate()`，
+  调用方可在上报或入库前拒绝未知状态值。
+
+### 兼容
+
+- 加性改动；旧数据清单不报 `collection_targets` 时仍可正常解码。
+- 直接构造 `AgentCollectionEntry` 的消费方需补齐 `collection_targets` 字段。
+
 ## [0.26.0] - 2026-12-16
 
 ### 新增
