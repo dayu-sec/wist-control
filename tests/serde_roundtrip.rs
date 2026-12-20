@@ -273,8 +273,6 @@ fn agent_registry_and_status_structs_round_trip() {
             "status": "active",
             "plan_version": 2,
             "acknowledged_version": 2,
-            "collection_status": "ok",
-            "collection_detail": null,
             "collection_prerequisites": "ready",
             "collection_result": "success",
             "collection_reasons": [],

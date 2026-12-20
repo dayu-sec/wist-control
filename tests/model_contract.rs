@@ -1538,8 +1538,6 @@ fn agent_data_manifest_round_trips_and_is_optional() {
                 "status": "active",
                 "plan_version": 3,
                 "acknowledged_version": 3,
-                "collection_status": "ok",
-                "collection_detail": null,
                 "inputs": [{ "kind": "MetricInterval", "target": "15s" }],
             }],
             "investigations": [{

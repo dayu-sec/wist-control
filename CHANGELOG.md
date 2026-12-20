@@ -3,6 +3,18 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.28.0] - 2026-12-20
+
+### 变更
+
+- `AgentCollectionEntry` 删除旧兼容字段 `collection_status` / `collection_detail` 与 `legacy_collection_status` 模块；
+  实测侧以 `collection_prerequisites` / `collection_result` / `collection_reasons` / `collection_targets` 为准（D10）。
+
+### 兼容性
+
+- **破坏性**（0.x 次版本）：旧报文里的 `collection_status` / `collection_detail` 反序列化时忽略；
+  构造 `AgentCollectionEntry` 的消费方需同步去掉这两个字段。
+
 ## [0.27.0] - 2026-12-19
 
 ### 新增

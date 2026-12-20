@@ -13,20 +13,6 @@ pub mod entry_status {
     }
 }
 
-/// 兼容字段 `AgentCollectionEntry.collection_status` 闭集。
-pub mod legacy_collection_status {
-    pub const OK: &str = "ok";
-    pub const DEGRADED: &str = "degraded";
-    pub const FAILED: &str = "failed";
-    pub const UNKNOWN: &str = "unknown";
-    pub const PAUSED: &str = "paused";
-    pub const ALL: &[&str] = &[OK, DEGRADED, FAILED, UNKNOWN, PAUSED];
-
-    pub fn is_valid(value: &str) -> bool {
-        ALL.contains(&value.trim())
-    }
-}
-
 /// `AgentCollectionEntry.collection_prerequisites` 闭集。
 pub mod collection_prerequisites {
     pub const READY: &str = "ready";
@@ -70,8 +56,8 @@ pub mod target_status {
 //
 // 实测侧是**多字段模型**：`collection_prerequisites`（前置条件）+ `collection_result`
 // （执行结果）+ `collection_reasons`（原因）+ `collection_targets`（逐目标结果）。
-// 旧 `collection_status` / `collection_detail` 只在对方是旧 agentd 时使用，
-// 新消费方以 `collection_result` 为准。
+// 旧 `collection_status` / `collection_detail` 已从契约删除；旧报文里的这两个字段
+// 反序列化时自动忽略，新消费方以 `collection_result` 为准。
 #[derive(Debug, Clone, ::serde::Serialize, ::serde::Deserialize, ::jumo_derive::Jumo)]
 #[jumo(kind = "struct", domain = "Control", module = "Control.Agent.Status")]
 pub struct AgentCollectionEntry {
@@ -84,11 +70,6 @@ pub struct AgentCollectionEntry {
     pub plan_version: i64,
     /// agentd 回报过的版本；`null` = 还没回报（网关侧看到的就是漂移）。
     pub acknowledged_version: Option<i64>,
-    /// **兼容字段**：旧 agentd 的单一状态（`ok` / `degraded` / `failed` / `unknown` / `paused`）。
-    /// `null` = 本机还没报过（或新 agentd 只报了新字段）。
-    pub collection_status: Option<String>,
-    /// **兼容字段**：旧版人话说明。新模型用 `collection_reasons`。
-    pub collection_detail: Option<String>,
     /// 前置条件：`ready` / `blocked`；`null` = 旧 agentd 没报。
     pub collection_prerequisites: Option<String>,
     /// 执行结果：`success` / `partial` / `failure` / `cancelled` / `pending`；`null` = 旧 agentd。
@@ -110,16 +91,6 @@ impl AgentCollectionEntry {
                 "AgentCollectionEntry.status {:?} 不在闭集 {:?}",
                 self.status,
                 entry_status::ALL
-            ));
-        }
-        if let Some(value) = self.collection_status.as_deref()
-            && !value.trim().is_empty()
-            && !legacy_collection_status::is_valid(value)
-        {
-            return Err(format!(
-                "AgentCollectionEntry.collection_status {:?} 不在闭集 {:?}",
-                value,
-                legacy_collection_status::ALL
             ));
         }
         if let Some(value) = self.collection_prerequisites.as_deref()
@@ -217,8 +188,6 @@ mod tests {
             status: "active".to_string(),
             plan_version: 2,
             acknowledged_version: Some(2),
-            collection_status: Some("ok".to_string()),
-            collection_detail: None,
             collection_prerequisites: Some("ready".to_string()),
             collection_result: Some("success".to_string()),
             collection_reasons: None,
@@ -257,7 +226,7 @@ mod tests {
 
     #[test]
     fn legacy_entries_without_collection_targets_decode_as_none() {
-        let legacy = r#"{"family":"HostMetrics","work_id":"w","status":"active","plan_version":1,"acknowledged_version":null,"collection_status":"ok","collection_detail":null,"collection_prerequisites":null,"collection_result":null,"collection_reasons":null,"inputs":[]}"#;
+        let legacy = r#"{"family":"HostMetrics","work_id":"w","status":"active","plan_version":1,"acknowledged_version":null,"collection_prerequisites":null,"collection_result":null,"collection_reasons":null,"inputs":[]}"#;
         let decoded: AgentCollectionEntry = serde_json::from_str(legacy).expect("decode legacy");
         assert!(decoded.collection_targets.is_none());
         assert!(decoded.collection_reasons.is_none());
@@ -275,9 +244,6 @@ mod tests {
 
         let mut bad = valid.clone();
         bad.status = "revoked".to_string();
-        assert!(bad.validate().is_err());
-        let mut bad = valid.clone();
-        bad.collection_status = Some("bogus".to_string());
         assert!(bad.validate().is_err());
         let mut bad = valid.clone();
         bad.collection_result = Some("bogus".to_string());
