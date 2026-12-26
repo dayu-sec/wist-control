@@ -40,3 +40,7 @@ pub const ACTION_PUSH_KNOWLEDGE_PACKAGE: &str = "push-knowledge-package";
 /// 与 Agent 包下发同构：网关只托管、不决定安装；审批人从网关取件。见设计
 /// `edge/approver-package-push-to-gateways.md`。
 pub const ACTION_PUSH_APPROVER_PACKAGE: &str = "push-approver-package";
+/// 弱口令字典下发：中心把独立字典库 `wist-weak-passwords` 的制品交给网关，
+/// 成为 `weak-passwords` 调查使用的当前生效字典（见 `wist-gateway` 的
+/// `POST /api/v1/gateway/weak-password-dictionary`）。
+pub const ACTION_PUSH_WEAK_PASSWORD_DICTIONARY: &str = "push-weak-password-dictionary";

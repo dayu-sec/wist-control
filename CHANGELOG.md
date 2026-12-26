@@ -3,6 +3,13 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.28.1] - 2026-12-26
+
+### 新增
+
+- 计划动作常量 `ACTION_PUSH_WEAK_PASSWORD_DICTIONARY = "push-weak-password-dictionary"`：
+  中心把独立字典库 `wist-weak-passwords` 的制品下发给网关。
+
 ## [0.28.0] - 2026-12-20
 
 ### 变更
