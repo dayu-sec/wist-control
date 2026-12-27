@@ -3,6 +3,19 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.29.0] - 2026-12-27
+
+### 变更
+
+- 「证书下发」不再支持中心服务端 CA（`center-ca-s`）：移除常量 `CERTIFICATE_KIND_CENTER_CA_S`，
+  `CERTIFICATE_KINDS` 闭集只剩 `center-ca-g`（中心 CA-G 根）。中心 TLS 信任锚是接入时建立的
+  现场事实（改它应走重新接入），不由中心在已建立的通道上二次分发。
+
+### 兼容性
+
+- **破坏性**（0.x 次版本）：引用 `CERTIFICATE_KIND_CENTER_CA_S` 或依赖 `CERTIFICATE_KINDS` 含两项
+  的消费方需同步移除；`push-certificate` 传 `center-ca-s` 会被判为非法证书类型。
+
 ## [0.28.2] - 2026-12-27
 
 ### 新增

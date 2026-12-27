@@ -50,8 +50,10 @@ pub const ACTION_PUSH_WEAK_PASSWORD_DICTIONARY: &str = "push-weak-password-dicti
 pub const ACTION_PUSH_CERTIFICATE: &str = "push-certificate";
 /// 证书类型：中心 CA-G 根（`gateway-client-ca.pem`，共享灯塔验 agent 证书链的信任锚）。
 pub const CERTIFICATE_KIND_CENTER_CA_G: &str = "center-ca-g";
-/// 证书类型：中心服务端 CA（`control-center.pem`，中心 TLS 信任锚）。
-pub const CERTIFICATE_KIND_CENTER_CA_S: &str = "center-ca-s";
 /// 「证书下发」可用的证书类型闭集。
-pub const CERTIFICATE_KINDS: [&str; 2] =
-    [CERTIFICATE_KIND_CENTER_CA_G, CERTIFICATE_KIND_CENTER_CA_S];
+///
+/// **不含中心服务端 CA（CA-S / `control-center.pem`）**：中心 TLS 的信任锚是接入
+/// （link / onboard）时建立的现场事实，不是可由中心在「已由这把 CA 认证的通道」上
+/// 二次改写/分发的内容 —— 用旧锚认证的通道去轮换中心自己的根会形成信任自举环。
+/// CA-S 随接入流程写入；需要换 CA-S 时走重新接入，而不是 `push-certificate`。
+pub const CERTIFICATE_KINDS: [&str; 1] = [CERTIFICATE_KIND_CENTER_CA_G];
