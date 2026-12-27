@@ -1195,6 +1195,34 @@ fn gateway_upgrade_plan_carries_multi_platform_artifacts() {
     assert_eq!(explicit_empty["artifacts"], json!(null));
 }
 
+/// 「证书下发」的证书载荷（公开 PEM）：带则原样往返，缺省序列化时省略。
+#[test]
+fn gateway_upgrade_plan_carries_an_optional_certificate_pem() {
+    let pem = "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----\n";
+    let encoded = rt::<GatewayUpgradePlan>(json!({
+        "gateway_id": "gw-1",
+        "has_plan": true,
+        "plan_id": "plan-cert-1",
+        "component": "center-ca-g",
+        "to_version": "aa11",
+        "action": "push-certificate",
+        "certificate_pem": pem,
+    }));
+    assert_eq!(encoded["action"], json!("push-certificate"));
+    assert_eq!(encoded["certificate_pem"], json!(pem));
+
+    // 缺省 / 无键 → `None`，序列化时省略（老网关 / 其它动作不因多一个空键受影响）。
+    let omitted = rt::<GatewayUpgradePlan>(json!({
+        "gateway_id": "gw-1",
+        "has_plan": true,
+        "plan_id": "plan-1",
+        "component": null,
+        "to_version": null,
+        "artifact_url": null,
+    }));
+    assert_eq!(omitted["certificate_pem"], json!(null));
+}
+
 /// `artifacts` 条目的**前向兼容**：多带未知字段被忽略（不 `deny_unknown_fields`），且不回带。
 #[test]
 fn gateway_upgrade_artifact_tolerates_an_unknown_field() {

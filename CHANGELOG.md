@@ -3,6 +3,16 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.28.2] - 2026-12-27
+
+### 新增
+
+- 计划动作常量 `ACTION_PUSH_CERTIFICATE = "push-certificate"` 与证书类型常量
+  `CERTIFICATE_KIND_CENTER_CA_G = "center-ca-g"` / `CERTIFICATE_KIND_CENTER_CA_S = "center-ca-s"`
+  （闭集 `CERTIFICATE_KINDS`）：中心把公开证书下发给网关宿主侧身份目录。
+- `GatewayUpgradePlan.certificate_pem`（可选，缺省省略）：`push-certificate` 的证书载荷，
+  配合 `to_version`（证书指纹）供 gwlinkd 落盘前核对。
+
 ## [0.28.1] - 2026-12-26
 
 ### 新增

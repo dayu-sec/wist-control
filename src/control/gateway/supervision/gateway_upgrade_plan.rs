@@ -35,6 +35,11 @@ pub struct GatewayUpgradePlan {
     // 只有 `push-knowledge-package` 会填它 —— 知识库是内容，录入与生效是两件事（设计 I2）。
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub activate: Option<bool>,
+    // NOTE(hand-added): 「证书下发」的证书载荷（PEM，中心当前的**公开**证书）。
+    // 只有 `push-certificate` 会填它 —— 证书不是发布制品，不走 `artifact_url` 取件；
+    // `to_version` 是证书 DER 的 SHA-256 指纹，gwlinkd 落盘前核对。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub certificate_pem: Option<String>,
 }
 
 // NOTE(hand-added): 「Agent 包下发」（②）里的一个平台制品：平台（target-triple）+ 中心派生地址 + 期望摘要。

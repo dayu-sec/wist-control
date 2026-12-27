@@ -44,3 +44,14 @@ pub const ACTION_PUSH_APPROVER_PACKAGE: &str = "push-approver-package";
 /// 成为 `weak-passwords` 调查使用的当前生效字典（见 `wist-gateway` 的
 /// `POST /api/v1/gateway/weak-password-dictionary`）。
 pub const ACTION_PUSH_WEAK_PASSWORD_DICTIONARY: &str = "push-weak-password-dictionary";
+/// 证书下发：中心把**公开证书**（CA 根）交给网关宿主侧身份目录（gwlinkd 落盘），
+/// 不含私钥 / 不含按节点签发的 intermediate。
+/// `spec.targets[].component` 是证书类型（见 `CERTIFICATE_KIND_*`）。
+pub const ACTION_PUSH_CERTIFICATE: &str = "push-certificate";
+/// 证书类型：中心 CA-G 根（`gateway-client-ca.pem`，共享灯塔验 agent 证书链的信任锚）。
+pub const CERTIFICATE_KIND_CENTER_CA_G: &str = "center-ca-g";
+/// 证书类型：中心服务端 CA（`control-center.pem`，中心 TLS 信任锚）。
+pub const CERTIFICATE_KIND_CENTER_CA_S: &str = "center-ca-s";
+/// 「证书下发」可用的证书类型闭集。
+pub const CERTIFICATE_KINDS: [&str; 2] =
+    [CERTIFICATE_KIND_CENTER_CA_G, CERTIFICATE_KIND_CENTER_CA_S];
