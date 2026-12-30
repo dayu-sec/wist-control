@@ -3,6 +3,14 @@
 本文件记录 `wist-control` 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.29.1] - 2026-12-30
+
+### 新增
+
+- `ReportGatewayStatus` 与 `GatewayRuntimeStatus` 新增可选字段 `deployment_mode`
+  （`platform` / `self`）：网关随状态上报带出部署模式，中心据此在发布 infra 时匹配
+  目标网关。字段可选，老网关 / 老报文不携带时可正常解析。
+
 ## [0.29.0] - 2026-12-27
 
 ### 变更

@@ -1068,6 +1068,44 @@ fn gateway_gwlinkd_version_is_optional_and_round_trips() {
     assert_eq!(legacy.gwlinkd_version, None);
 }
 
+/// 网关部署模式（`deployment_mode`）：可选字段，老网关不带也能解；存在时原样往返。
+#[test]
+fn gateway_deployment_mode_is_optional_and_round_trips() {
+    let encoded = rt::<ReportGatewayStatus>(json!({
+        "gateway_id": "gw-1",
+        "instance_id": "inst-1",
+        "version": "0.1.26",
+        "deployment_mode": "platform",
+        "status": "online",
+        "health": "healthy",
+        "reported_at": TS,
+    }));
+    assert_eq!(encoded["deployment_mode"], json!("platform"));
+
+    let encoded = rt::<GatewayRuntimeStatus>(json!({
+        "gateway_id": "gw-1",
+        "instance_id": "inst-1",
+        "version": "0.1.26",
+        "deployment_mode": "self",
+        "status": "online",
+        "health": "healthy",
+        "last_seen_at": TS,
+    }));
+    assert_eq!(encoded["deployment_mode"], json!("self"));
+
+    // 老网关不带这个键：仍可解，缺省为 None（中心侧视为未上报，不冒险匹配特定模式）。
+    let legacy: ReportGatewayStatus = serde_json::from_value(json!({
+        "gateway_id": "gw-1",
+        "instance_id": "inst-1",
+        "version": "0.1.24",
+        "status": "online",
+        "health": "healthy",
+        "reported_at": TS,
+    }))
+    .expect("老状态报文应可解");
+    assert_eq!(legacy.deployment_mode, None);
+}
+
 /// 网关升级目标可带**中心派生的制品地址**（`artifact_url`）；无对应 release 时为 `None`
 /// （执行器回落 `to_version`）。
 #[test]

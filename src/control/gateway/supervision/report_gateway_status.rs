@@ -26,6 +26,10 @@ pub struct ReportGatewayStatus {
     // 可选，老 gwlinkd 不带这个键（中心显示「—」，不冒充）。
     #[serde(default)]
     pub gwlinkd_version: Option<String>,
+    // NOTE(hand-added): 网关部署模式（`platform` / `self`）。由 gateway 自述面带来、gwlinkd 转报；
+    // 可选 —— 老版本网关 / gwlinkd 不带这个键，中心侧保持未知。
+    #[serde(default)]
+    pub deployment_mode: Option<String>,
     // NOTE(hand-added): 业务身份（数据面字段名 `tenant_id`；Center 绑定表存 `customer_id`）。
     // 可选 —— 老 gwlinkd 不带这些键，中心侧 `#[serde(default)]` 兜底。
     #[serde(default)]
